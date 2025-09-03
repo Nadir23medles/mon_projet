@@ -22,7 +22,7 @@ export default function HeroBanner() {
         </p>
         <div className="mt-8">
           <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105">
-            <Link href="/products">Découvrir la Collection</Link>
+            <Link href="/collections">Découvrir la Collection</Link>
           </Button>
         </div>
       </div>
