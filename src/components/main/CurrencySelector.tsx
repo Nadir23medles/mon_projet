@@ -50,9 +50,9 @@ export default function CurrencySelector() {
                 <CommandItem
                   key={c.code}
                   value={c.code}
-                  onSelect={(currentCode) => {
-                    setSelectedCurrency(currentCode.toUpperCase());
-                    setOpen(false);
+                  onSelect={(currentValue) => {
+                    setSelectedCurrency(currentValue.toUpperCase())
+                    setOpen(false)
                   }}
                 >
                   <Check
