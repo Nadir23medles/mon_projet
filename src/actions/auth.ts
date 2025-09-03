@@ -6,7 +6,7 @@ import { auth, db } from '@/lib/firebase';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc, collection, query, where, getDocs } from 'firebase/firestore';
 
-// Schéma de validation pour l'inscription - Le champ email est maintenant optionnel
+// Schéma de validation pour l'inscription
 const registerSchema = z.object({
   username: z.string().min(3, 'Le nom d\'utilisateur doit contenir au moins 3 caractères.'),
   phone: z.string().min(10, 'Le numéro de téléphone est obligatoire et doit être valide.'),
@@ -77,6 +77,8 @@ export async function signUpWithEmail(data: RegisterInput) {
     let errorMessage = 'Une erreur est survenue lors de l\'inscription.';
     if (error.code === 'auth/email-already-in-use') {
       errorMessage = 'Cette adresse e-mail ou ce numéro de téléphone est déjà utilisé.';
+    } else if (error.code === 'auth/weak-password') {
+        errorMessage = 'Le mot de passe est trop faible. Il doit contenir au moins 6 caractères.';
     }
     return { success: false, error: errorMessage };
   }

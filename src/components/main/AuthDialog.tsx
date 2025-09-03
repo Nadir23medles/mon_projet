@@ -20,12 +20,12 @@ import { useToast } from '@/hooks/use-toast';
 import { signInWithPhone, signUpWithEmail } from '@/actions/auth';
 import type { ReactNode } from 'react';
 
-// Schéma de validation pour l'inscription - Le champ email est maintenant optionnel
+// Schéma de validation pour l'inscription
 const registerSchema = z.object({
-  username: z.string().min(3, 'Le nom d\'utilisateur doit contenir au moins 3 caractères.'),
-  phone: z.string().min(10, 'Le numéro de téléphone est obligatoire et doit être valide.'),
-  email: z.string().email('L\'adresse e-mail n\'est pas valide.').optional().or(z.literal('')),
-  password: z.string().min(6, 'Le mot de passe doit contenir au moins 6 caractères.'),
+  username: z.string().min(3, { message: 'Le nom d\'utilisateur doit contenir au moins 3 caractères.' }),
+  phone: z.string().min(10, { message: 'Le numéro de téléphone est obligatoire et doit être valide.' }),
+  email: z.string().email({ message: 'L\'adresse e-mail n\'est pas valide.' }).optional().or(z.literal('')),
+  password: z.string().min(6, { message: 'Le mot de passe doit contenir au moins 6 caractères.' }),
 });
 
 // Schéma de validation pour la connexion
@@ -40,6 +40,7 @@ type LoginInput = z.infer<typeof loginSchema>;
 
 export function AuthDialog({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('login');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -59,6 +60,8 @@ export function AuthDialog({ children }: { children: ReactNode }) {
     if (result.success) {
       toast({ title: 'Succès', description: 'Connexion réussie !' });
       setOpen(false);
+      // Optionnel : rediriger l'utilisateur
+      // window.location.href = '/'; 
     } else {
       toast({ title: 'Erreur', description: result.error, variant: 'destructive' });
     }
@@ -71,6 +74,7 @@ export function AuthDialog({ children }: { children: ReactNode }) {
     if (result.success) {
       toast({ title: 'Bienvenue !', description: 'Inscription réussie ! Vous pouvez maintenant vous connecter.' });
       registerForm.reset();
+      setActiveTab('login'); // Basculer vers l'onglet de connexion
     } else {
       toast({ title: 'Erreur', description: result.error, variant: 'destructive' });
     }
@@ -81,7 +85,7 @@ export function AuthDialog({ children }: { children: ReactNode }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
-        <Tabs defaultValue="login" className="w-full">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="login">Se connecter</TabsTrigger>
             <TabsTrigger value="register">S'inscrire</TabsTrigger>
