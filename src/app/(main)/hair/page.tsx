@@ -12,11 +12,24 @@ const hairCategories: (Product['subCategory'] | 'Marques')[] = [
   'Produits de Coloration et Traitement Chimique',
 ];
 
+const slugify = (text: string) => {
+  return text
+    .toString()
+    .toLowerCase()
+    .normalize('NFD') // separate accent from letter
+    .replace(/[\u0300-\u036f]/g, '') // remove all separated accents
+    .replace(/\s+/g, '-') // replace spaces with -
+    .replace(/[^\w-]+/g, '') // remove all non-word chars
+    .replace(/--+/g, '-'); // replace multiple - with single -
+};
+
+
 export default function HairPage() {
   const hairProducts = products.filter(p => p.category === 'Cheveux');
 
   const productsByCategory = hairCategories.map(category => ({
     name: category,
+    id: slugify(category),
     products: hairProducts.filter(p => p.subCategory === category),
   }));
 
@@ -32,8 +45,8 @@ export default function HairPage() {
       </div>
       
       <div className="mt-12 space-y-16">
-        {productsByCategory.map(({ name, products }) => (
-          <section key={name}>
+        {productsByCategory.map(({ name, id, products }) => (
+          <section key={name} id={id} className="scroll-mt-20">
             <h2 className="mb-6 text-2xl font-semibold tracking-tight text-foreground">
               {name}
             </h2>

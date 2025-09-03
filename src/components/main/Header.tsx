@@ -15,13 +15,13 @@ const navLinks = [
   { 
     label: 'Cheveux',
     dropdown: [
-      { label: 'Voir tout', href: '/collections#cheveux' },
-      { label: 'Marques', href: '/hair/brands' },
-      { label: 'Meilleures Ventes', href: '/hair/best-sellers' },
-      { label: 'Alimentation et Compléments', href: '/hair/supplements' },
-      { label: 'Shampoings', href: '/hair/shampoos' },
-      { label: 'Produits de Coiffage', href: '/hair/styling' },
-      { label: 'Produits de Coloration et Traitement Chimique', href: '/hair/treatments' },
+      { label: 'Voir tout', href: '/hair' },
+      { label: 'Marques', href: '/hair#marques' },
+      { label: 'Meilleures Ventes', href: '/hair#meilleures-ventes' },
+      { label: 'Alimentation et Compléments', href: '/hair#alimentation-et-complements' },
+      { label: 'Shampoings', href: '/hair#shampoings' },
+      { label: 'Produits de Coiffage', href: '/hair#produits-de-coiffage' },
+      { label: 'Produits de Coloration et Traitement Chimique', href: '/hair#produits-de-coloration-et-traitement-chimique' },
     ]
   },
   { 
