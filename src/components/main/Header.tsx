@@ -15,6 +15,7 @@ const navLinks = [
   { 
     label: 'Cheveux',
     dropdown: [
+      { label: 'Voir tout', href: '/hair' },
       { label: 'Marques', href: '/hair/brands' },
       { label: 'Meilleures Ventes', href: '/hair/best-sellers' },
       { label: 'Alimentation et Compléments', href: '/hair/supplements' },
