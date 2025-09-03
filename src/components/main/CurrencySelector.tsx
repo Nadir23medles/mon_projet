@@ -36,7 +36,7 @@ export default function CurrencySelector() {
         >
           <div className="flex items-center gap-2">
             <span>{currency?.flag}</span>
-            <span className="hidden sm:inline">{currency?.code}</span>
+            <span className="hidden sm:inline">{currency?.name}</span>
           </div>
         </Button>
       </PopoverTrigger>
