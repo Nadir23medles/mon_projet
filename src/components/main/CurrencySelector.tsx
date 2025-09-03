@@ -51,8 +51,8 @@ export default function CurrencySelector() {
                   key={c.code}
                   value={c.code}
                   onSelect={(currentValue) => {
-                    setSelectedCurrency(currentValue.toUpperCase())
-                    setOpen(false)
+                    setSelectedCurrency(currentValue.toUpperCase());
+                    setOpen(false);
                   }}
                 >
                   <Check
