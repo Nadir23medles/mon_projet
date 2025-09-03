@@ -31,26 +31,36 @@ export async function signUpWithEmail(data: RegisterInput) {
   }
 
   const { username, phone, password } = result.data;
-  // Si l'email n'est pas fourni, on en génère un à partir du numéro de téléphone.
-  const email = result.data.email || `${phone.replace(/\s+/g, '')}@dermochic.com`;
+  const providedEmail = result.data.email;
+  const emailToUse = providedEmail || `${phone.replace(/\s+/g, '')}@dermochic.com`;
 
   try {
     const usersRef = collection(db, 'users');
-    const q = query(usersRef, where('phone', '==', phone));
-    const querySnapshot = await getDocs(q);
 
-    if (!querySnapshot.empty) {
+    // Vérifier si le numéro de téléphone est déjà utilisé
+    const phoneQuery = query(usersRef, where('phone', '==', phone));
+    const phoneQuerySnapshot = await getDocs(phoneQuery);
+    if (!phoneQuerySnapshot.empty) {
       return { success: false, error: 'Ce numéro de téléphone est déjà utilisé.' };
     }
+
+    // Si un email est fourni, vérifier s'il est déjà utilisé
+    if (providedEmail) {
+        const emailQuery = query(usersRef, where('email', '==', providedEmail));
+        const emailQuerySnapshot = await getDocs(emailQuery);
+        if (!emailQuerySnapshot.empty) {
+            return { success: false, error: 'Cette adresse e-mail est déjà utilisée.' };
+        }
+    }
     
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const userCredential = await createUserWithEmailAndPassword(auth, emailToUse, password);
     const user = userCredential.user;
 
     // Sauvegarder les informations supplémentaires dans Firestore
     await setDoc(doc(db, 'users', user.uid), {
       uid: user.uid,
       username,
-      email: email, // On sauvegarde l'email (réel ou généré)
+      email: emailToUse,
       phone,
       createdAt: new Date(),
     });
@@ -60,7 +70,8 @@ export async function signUpWithEmail(data: RegisterInput) {
     console.error("Firebase SignUp Error:", error.code, error.message);
     let errorMessage = 'Une erreur est survenue lors de l\'inscription.';
     if (error.code === 'auth/email-already-in-use') {
-       // Cela peut arriver si l'email est fourni et déjà utilisé, ou si le numéro de téléphone est déjà utilisé (car l'email est généré à partir du numéro)
+       // Cette erreur se déclenche si l'e-mail généré existe déjà (donc le téléphone existe) ou si l'e-mail fourni existe.
+       // Nos vérifications manuelles ci-dessus devraient déjà attraper cela, mais c'est une sécurité supplémentaire.
       errorMessage = 'Cette adresse e-mail ou ce numéro de téléphone est déjà utilisé.';
     }
     return { success: false, error: errorMessage };
