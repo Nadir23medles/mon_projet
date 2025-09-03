@@ -1,0 +1,39 @@
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  imageUrl: string;
+  brand: string;
+  skinType: string[];
+  ingredients: string[];
+  dataAiHint: string;
+}
+
+export interface Country {
+  code: string;
+  name: string;
+  flag: string;
+}
+
+export interface CartItem {
+  product: Product;
+  quantity: number;
+}
+
+export interface Order {
+    id: string;
+    customerName: string;
+    customerEmail: string;
+    total: number;
+    status: 'Pending' | 'Fulfilled' | 'Cancelled';
+    date: Date;
+}
+
+export interface Customer {
+    id: string;
+    name: string;
+    email: string;
+    totalSpent: number;
+    joinDate: Date;
+}
