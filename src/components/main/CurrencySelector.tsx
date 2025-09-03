@@ -54,6 +54,11 @@ export default function CurrencySelector() {
                     setSelectedCurrency(currentValue.toUpperCase())
                     setOpen(false)
                   }}
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    setSelectedCurrency(c.code);
+                    setOpen(false);
+                  }}
                 >
                   <Check
                     className={cn(
