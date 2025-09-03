@@ -74,9 +74,7 @@ export function AuthDialog({ children }: { children: ReactNode }) {
     if (result.success) {
       toast({ title: 'Bienvenue !', description: 'Inscription réussie ! Vous allez être redirigé.' });
       setOpen(false);
-      // We push to the login tab and then attempt a login to establish the session
-      // This is a workaround for the server action not setting the client-side auth state
-      await handleLogin({ phone: data.phone, password: data.password });
+      router.push('/');
     } else {
       toast({ title: 'Erreur', description: result.error, variant: 'destructive' });
     }
