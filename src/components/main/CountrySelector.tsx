@@ -49,12 +49,9 @@ export default function CountrySelector() {
               {countries.map((c) => (
                 <CommandItem
                   key={c.code}
-                  value={c.name}
-                  onSelect={(currentValue) => {
-                    const selected = countries.find(country => country.name.toLowerCase() === currentValue.toLowerCase());
-                    if (selected) {
-                      setSelectedCountry(selected.code);
-                    }
+                  value={c.code}
+                  onSelect={(currentCode) => {
+                    setSelectedCountry(currentCode.toUpperCase());
                     setOpen(false);
                   }}
                 >
