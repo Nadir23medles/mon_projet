@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import SearchBar from './SearchBar';
 import { useCart } from '@/hooks/use-cart';
 import NavigationMenu from './NavigationMenu';
+import CurrencySelector from './CurrencySelector';
 
 const navLinks = [
   { 
@@ -71,6 +72,7 @@ export default function Header() {
 
           <div className="flex items-center justify-end space-x-2 md:space-x-4">
             <div className="hidden items-center space-x-2 lg:flex">
+               <CurrencySelector />
               <Link href="/account">
                 <Button variant="ghost" size="icon">
                   <User className="h-5 w-5" />
@@ -125,6 +127,9 @@ export default function Header() {
                       ))}
                     </nav>
                     <div className="mt-auto space-y-4">
+                       <div className="border-t pt-4">
+                        <CurrencySelector />
+                       </div>
                       <div className="flex items-center justify-between border-t pt-4">
                          <Link href="/account" className="flex items-center gap-2 text-lg font-medium text-foreground transition-colors hover:text-foreground/70">
                             <User className="h-5 w-5" />
