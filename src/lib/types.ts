@@ -9,6 +9,7 @@ export interface Product {
   ingredients: string[];
   dataAiHint: string;
   category: 'Visage' | 'Cheveux' | 'Corps' | 'Soins';
+  subCategory?: 'Marques' | 'Meilleures Ventes' | 'Alimentation et Compléments' | 'Shampoings' | 'Produits de Coiffage' | 'Produits de Coloration et Traitement Chimique';
 }
 
 export interface Country {
