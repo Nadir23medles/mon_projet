@@ -1,7 +1,8 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Button } from "@/components/ui/button"
+import * as React from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -9,21 +10,26 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command"
+} from "@/components/ui/command";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
-import { currencies } from '@/lib/currencies';
-import { cn } from '@/lib/utils';
-import { Check } from 'lucide-react';
+} from "@/components/ui/popover";
+import { currencies } from "@/lib/currencies";
+import { cn } from "@/lib/utils";
+import { Check } from "lucide-react";
 
 export default function CurrencySelector() {
-  const [open, setOpen] = useState(false)
-  const [selectedCurrency, setSelectedCurrency] = useState('EUR');
+  const [open, setOpen] = useState(false);
+  const [selectedCurrency, setSelectedCurrency] = useState("EUR");
 
-  const currency = currencies.find(c => c.code === selectedCurrency);
+  const currency = currencies.find((c) => c.code === selectedCurrency);
+
+  const handleSelect = (code: string) => {
+    setSelectedCurrency(code);
+    setOpen(false);
+  };
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -36,11 +42,13 @@ export default function CurrencySelector() {
         >
           <div className="flex items-center gap-2">
             <span>{currency?.flag}</span>
-            <span className="hidden sm:inline">{currency?.name}</span>
+            <span className="hidden sm:inline">
+              {currency?.name} ({currency?.symbol})
+            </span>
           </div>
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[200px] p-0">
+      <PopoverContent className="w-[250px] p-0">
         <Command>
           <CommandInput placeholder="Rechercher une devise..." />
           <CommandList>
@@ -50,9 +58,9 @@ export default function CurrencySelector() {
                 <CommandItem
                   key={c.code}
                   value={c.code}
-                  onSelect={(currentValue) => {
-                    setSelectedCurrency(currentValue.toUpperCase());
-                    setOpen(false);
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    handleSelect(c.code);
                   }}
                 >
                   <Check
@@ -63,7 +71,9 @@ export default function CurrencySelector() {
                   />
                   <div className="flex items-center gap-2">
                     <span>{c.flag}</span>
-                    <span>{c.name} ({c.symbol})</span>
+                    <span>
+                      {c.name} ({c.symbol})
+                    </span>
                   </div>
                 </CommandItem>
               ))}
