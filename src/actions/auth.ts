@@ -57,8 +57,10 @@ export async function signUpWithEmail(data: RegisterInput) {
 
     return { success: true, userId: user.uid };
   } catch (error: any) {
+    console.error("Firebase SignUp Error:", error.code, error.message);
     let errorMessage = 'Une erreur est survenue lors de l\'inscription.';
     if (error.code === 'auth/email-already-in-use') {
+       // Cela peut arriver si l'email est fourni et déjà utilisé, ou si le numéro de téléphone est déjà utilisé (car l'email est généré à partir du numéro)
       errorMessage = 'Cette adresse e-mail ou ce numéro de téléphone est déjà utilisé.';
     }
     return { success: false, error: errorMessage };
