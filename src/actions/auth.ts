@@ -4,7 +4,7 @@
 import { z } from 'zod';
 import { auth, db } from '@/lib/firebase';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, setDoc, collection, query, where, getDocs } from 'firebase/firestore';
 
 // Schéma de validation pour l'inscription - Défini côté client maintenant
 const registerSchema = z.object({
@@ -16,7 +16,7 @@ const registerSchema = z.object({
 
 // Schéma de validation pour la connexion - Défini côté client maintenant
 const loginSchema = z.object({
-  email: z.string().email('L\'adresse e-mail n\'est pas valide.'),
+  phone: z.string().min(10, 'Le numéro de téléphone est obligatoire et doit être valide.'),
   password: z.string(),
 });
 
@@ -55,22 +55,36 @@ export async function signUpWithEmail(data: RegisterInput) {
   }
 }
 
-export async function signInWithEmail(data: LoginInput) {
+export async function signInWithPhone(data: LoginInput) {
   const result = loginSchema.safeParse(data);
 
   if (!result.success) {
     return { success: false, error: 'Données invalides.', issues: result.error.issues };
   }
   
-  const { email, password } = result.data;
+  const { phone, password } = result.data;
 
   try {
+    // 1. Find user by phone number in Firestore
+    const usersRef = collection(db, 'users');
+    const q = query(usersRef, where('phone', '==', phone));
+    const querySnapshot = await getDocs(q);
+
+    if (querySnapshot.empty) {
+      return { success: false, error: 'Numéro de téléphone ou mot de passe incorrect.' };
+    }
+
+    // 2. Get email from the found user document
+    const userDoc = querySnapshot.docs[0].data();
+    const email = userDoc.email;
+    
+    // 3. Sign in with email and password
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
     return { success: true, userId: userCredential.user.uid };
   } catch (error: any) {
     let errorMessage = 'Une erreur est survenue lors de la connexion.';
     if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-      errorMessage = 'Email ou mot de passe incorrect.';
+      errorMessage = 'Numéro de téléphone ou mot de passe incorrect.';
     }
     return { success: false, error: errorMessage };
   }

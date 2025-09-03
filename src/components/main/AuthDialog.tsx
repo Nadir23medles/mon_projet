@@ -17,7 +17,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { signInWithEmail, signUpWithEmail } from '@/actions/auth';
+import { signInWithPhone, signUpWithEmail } from '@/actions/auth';
 import type { ReactNode } from 'react';
 
 // Schéma de validation pour l'inscription
@@ -30,8 +30,8 @@ const registerSchema = z.object({
 
 // Schéma de validation pour la connexion
 const loginSchema = z.object({
-  email: z.string().email('L\'adresse e-mail n\'est pas valide.'),
-  password: z.string(),
+  phone: z.string().min(10, 'Le numéro de téléphone est obligatoire et doit être valide.'),
+  password: z.string().min(1, 'Le mot de passe est obligatoire.'),
 });
 
 type RegisterInput = z.infer<typeof registerSchema>;
@@ -45,7 +45,7 @@ export function AuthDialog({ children }: { children: ReactNode }) {
 
   const loginForm = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: '', password: '' },
+    defaultValues: { phone: '', password: '' },
   });
 
   const registerForm = useForm<RegisterInput>({
@@ -55,7 +55,7 @@ export function AuthDialog({ children }: { children: ReactNode }) {
 
   const handleLogin = async (data: LoginInput) => {
     setIsSubmitting(true);
-    const result = await signInWithEmail(data);
+    const result = await signInWithPhone(data);
     if (result.success) {
       toast({ title: 'Succès', description: 'Connexion réussie !' });
       setOpen(false);
@@ -94,12 +94,12 @@ export function AuthDialog({ children }: { children: ReactNode }) {
               <form onSubmit={loginForm.handleSubmit(handleLogin)} className="grid gap-4 py-4">
                 <FormField
                   control={loginForm.control}
-                  name="email"
+                  name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Adresse e-mail</FormLabel>
+                      <FormLabel>Numéro de téléphone</FormLabel>
                       <FormControl>
-                        <Input placeholder="m@example.com" {...field} />
+                        <Input type="tel" placeholder="+33 1 23 45 67 89" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
