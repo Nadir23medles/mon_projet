@@ -2,6 +2,9 @@
 'use client';
 
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 import {
   Dialog,
   DialogContent,
@@ -12,11 +15,67 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { useToast } from '@/hooks/use-toast';
+import { signInWithEmail, signUpWithEmail } from '@/actions/auth';
 import type { ReactNode } from 'react';
+
+// Schéma de validation pour l'inscription
+const registerSchema = z.object({
+  username: z.string().min(3, 'Le nom d\'utilisateur doit contenir au moins 3 caractères.'),
+  phone: z.string().min(10, 'Le numéro de téléphone est obligatoire et doit être valide.'),
+  email: z.string().email('L\'adresse e-mail n\'est pas valide.'),
+  password: z.string().min(6, 'Le mot de passe doit contenir au moins 6 caractères.'),
+});
+
+// Schéma de validation pour la connexion
+const loginSchema = z.object({
+  email: z.string().email('L\'adresse e-mail n\'est pas valide.'),
+  password: z.string(),
+});
+
+type RegisterInput = z.infer<typeof registerSchema>;
+type LoginInput = z.infer<typeof loginSchema>;
+
 
 export function AuthDialog({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  const loginForm = useForm<LoginInput>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: '', password: '' },
+  });
+
+  const registerForm = useForm<RegisterInput>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: { username: '', phone: '', email: '', password: '' },
+  });
+
+  const handleLogin = async (data: LoginInput) => {
+    setIsSubmitting(true);
+    const result = await signInWithEmail(data);
+    if (result.success) {
+      toast({ title: 'Succès', description: 'Connexion réussie !' });
+      setOpen(false);
+    } else {
+      toast({ title: 'Erreur', description: result.error, variant: 'destructive' });
+    }
+    setIsSubmitting(false);
+  };
+
+  const handleRegister = async (data: RegisterInput) => {
+    setIsSubmitting(true);
+    const result = await signUpWithEmail(data);
+    if (result.success) {
+      toast({ title: 'Succès', description: 'Inscription réussie ! Vous pouvez maintenant vous connecter.' });
+      setOpen(false);
+    } else {
+      toast({ title: 'Erreur', description: result.error, variant: 'destructive' });
+    }
+    setIsSubmitting(false);
+  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -31,60 +90,103 @@ export function AuthDialog({ children }: { children: ReactNode }) {
             <DialogHeader>
               <DialogTitle>Connexion</DialogTitle>
             </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="grid gap-2">
-                <Label htmlFor="phone-login">Numéro de téléphone</Label>
-                <Input
-                  id="phone-login"
-                  type="tel"
-                  placeholder="+33 1 23 45 67 89"
-                  required
+            <Form {...loginForm}>
+              <form onSubmit={loginForm.handleSubmit(handleLogin)} className="grid gap-4 py-4">
+                <FormField
+                  control={loginForm.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Adresse e-mail</FormLabel>
+                      <FormControl>
+                        <Input placeholder="m@example.com" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
                 />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="password-login">Mot de passe</Label>
-                <Input id="password-login" type="password" required />
-              </div>
-            </div>
-            <Button type="submit" className="w-full">
-              Se connecter
-            </Button>
+                <FormField
+                  control={loginForm.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Mot de passe</FormLabel>
+                      <FormControl>
+                        <Input type="password" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" className="w-full" disabled={isSubmitting}>
+                  {isSubmitting ? 'Connexion en cours...' : 'Se connecter'}
+                </Button>
+              </form>
+            </Form>
           </TabsContent>
           <TabsContent value="register">
             <DialogHeader>
               <DialogTitle>Inscription</DialogTitle>
             </DialogHeader>
-            <div className="grid gap-4 py-4">
-               <div className="grid gap-2">
-                <Label htmlFor="username">Nom d'utilisateur</Label>
-                <Input id="username" placeholder="Jeanne Dupont" required />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="phone-register">Numéro de téléphone</Label>
-                <Input
-                  id="phone-register"
-                  type="tel"
-                  placeholder="+33 1 23 45 67 89"
-                  required
+            <Form {...registerForm}>
+              <form onSubmit={registerForm.handleSubmit(handleRegister)} className="grid gap-4 py-4">
+                <FormField
+                  control={registerForm.control}
+                  name="username"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Nom d'utilisateur</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Jeanne Dupont" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
                 />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="email">Adresse e-mail</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="m@example.com"
-                  required
+                <FormField
+                  control={registerForm.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Numéro de téléphone</FormLabel>
+                      <FormControl>
+                        <Input type="tel" placeholder="+33 1 23 45 67 89" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
                 />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="password-register">Mot de passe</Label>
-                <Input id="password-register" type="password" required />
-              </div>
-            </div>
-             <Button type="submit" className="w-full">
-              Créer un compte
-            </Button>
+                <FormField
+                  control={registerForm.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Adresse e-mail</FormLabel>
+                      <FormControl>
+                        <Input type="email" placeholder="m@example.com" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={registerForm.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Mot de passe</FormLabel>
+                      <FormControl>
+                        <Input type="password" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" className="w-full" disabled={isSubmitting}>
+                  {isSubmitting ? 'Création du compte...' : 'Créer un compte'}
+                </Button>
+              </form>
+            </Form>
           </TabsContent>
         </Tabs>
       </DialogContent>
