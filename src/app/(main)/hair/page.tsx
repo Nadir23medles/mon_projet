@@ -1,8 +1,10 @@
+
 import ProductCard from '@/components/main/ProductCard';
 import { products } from '@/lib/placeholder-data';
 import type { Product } from '@/lib/types';
 
-const hairCategories: Product['subCategory'][] = [
+const hairCategories: (Product['subCategory'] | 'Marques')[] = [
+  'Marques',
   'Meilleures Ventes',
   'Alimentation et Compléments',
   'Shampoings',
@@ -16,7 +18,7 @@ export default function HairPage() {
   const productsByCategory = hairCategories.map(category => ({
     name: category,
     products: hairProducts.filter(p => p.subCategory === category),
-  })).filter(group => group.products.length > 0);
+  }));
 
   return (
     <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
@@ -35,16 +37,17 @@ export default function HairPage() {
             <h2 className="mb-6 text-2xl font-semibold tracking-tight text-foreground">
               {name}
             </h2>
-            <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-8">
-              {products.map((product: Product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            {products.length > 0 ? (
+              <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-8">
+                {products.map((product: Product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : (
+              <p className="text-muted-foreground">Aucun produit trouvé dans cette catégorie pour le moment.</p>
+            )}
           </section>
         ))}
-        {productsByCategory.length === 0 && (
-          <p className="text-center text-muted-foreground">Aucun produit trouvé dans cette collection pour le moment.</p>
-        )}
       </div>
     </div>
   );
