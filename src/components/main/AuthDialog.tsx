@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useRouter } from 'next/navigation';
 import {
   Dialog,
   DialogContent,
@@ -43,7 +42,6 @@ export function AuthDialog({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
-  const router = useRouter();
 
   const loginForm = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
@@ -61,7 +59,6 @@ export function AuthDialog({ children }: { children: ReactNode }) {
     if (result.success) {
       toast({ title: 'Succès', description: 'Connexion réussie !' });
       setOpen(false);
-      router.push('/');
     } else {
       toast({ title: 'Erreur', description: result.error, variant: 'destructive' });
     }
@@ -72,9 +69,8 @@ export function AuthDialog({ children }: { children: ReactNode }) {
     setIsSubmitting(true);
     const result = await signUpWithEmail(data);
     if (result.success) {
-      toast({ title: 'Bienvenue !', description: 'Inscription réussie ! Vous allez être redirigé.' });
-      setOpen(false);
-      router.push('/');
+      toast({ title: 'Bienvenue !', description: 'Inscription réussie ! Vous pouvez maintenant vous connecter.' });
+      registerForm.reset();
     } else {
       toast({ title: 'Erreur', description: result.error, variant: 'destructive' });
     }
