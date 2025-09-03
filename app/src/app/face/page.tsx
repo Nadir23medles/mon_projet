@@ -3,7 +3,7 @@ import ProductCard from '@/components/main/ProductCard';
 import { products } from '@/lib/placeholder-data';
 import type { Product } from '@/lib/types';
 
-const faceCategories: (Product['subCategory'])[] = [
+const faceCategories: (Product['subCategory'] | 'Nettoyants' | 'Toniques & Essences' | 'Sérums & Traitements Ciblés' | 'Crèmes Hydratantes' | 'Protection Solaire')[] = [
   'Nettoyants',
   'Toniques & Essences',
   'Sérums & Traitements Ciblés',
@@ -22,13 +22,12 @@ const slugify = (text: string) => {
     .replace(/--+/g, '-'); // replace multiple - with single -
 };
 
-
 export default function FacePage() {
   const faceProducts = products.filter(p => p.category === 'Visage');
 
   const productsByCategory = faceCategories.map(category => ({
     name: category,
-    id: slugify(category || ''),
+    id: slugify(category!),
     products: faceProducts.filter(p => p.subCategory === category),
   }));
 
@@ -39,7 +38,7 @@ export default function FacePage() {
           Collection Visage
         </h1>
         <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-          Explorez notre gamme de soins pour le visage, conçus pour répondre à tous les besoins de votre peau.
+          Explorez nos soins du visage conçus pour révéler la beauté naturelle de votre peau.
         </p>
       </div>
       

@@ -9,20 +9,7 @@ export interface Product {
   ingredients: string[];
   dataAiHint: string;
   category: 'Visage' | 'Cheveux' | 'Corps' | 'Soins';
-  subCategory?: 
-    // Cheveux
-    'Marques' | 
-    'Meilleures Ventes' | 
-    'Alimentation et Compléments' | 
-    'Shampoings' | 
-    'Produits de Coiffage' | 
-    'Produits de Coloration et Traitement Chimique' |
-    // Visage
-    'Nettoyants' |
-    'Toniques & Essences' |
-    'Sérums & Traitements Ciblés' |
-    'Crèmes Hydratantes' |
-    'Protection Solaire';
+  subCategory?: 'Marques' | 'Meilleures Ventes' | 'Alimentation et Compléments' | 'Shampoings' | 'Produits de Coiffage' | 'Produits de Coloration et Traitement Chimique' | 'Nettoyants' | 'Toniques & Essences' | 'Sérums & Traitements Ciblés' | 'Crèmes Hydratantes' | 'Protection Solaire';
 }
 
 export interface Country {
