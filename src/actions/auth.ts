@@ -32,8 +32,7 @@ export async function signUpWithEmail(data: RegisterInput) {
   }
 
   const { username, phone, password, email: providedEmail } = result.data;
-  const emailToUse = providedEmail || `${phone.replace(/\s+/g, '')}@dermochic.com`;
-
+  
   try {
     const usersRef = collection(db, 'users');
 
@@ -53,6 +52,9 @@ export async function signUpWithEmail(data: RegisterInput) {
         }
     }
     
+    // Utiliser l'email fourni ou en générer un à partir du téléphone
+    const emailToUse = providedEmail || `${phone.replace(/\s+/g, '')}@dermochic.com`;
+    
     const userCredential = await createUserWithEmailAndPassword(auth, emailToUse, password);
     const user = userCredential.user;
 
@@ -69,11 +71,11 @@ export async function signUpWithEmail(data: RegisterInput) {
 
     return { success: true, userId: user.uid };
   } catch (error: any) {
-    console.error("Firebase SignUp Error:", error.code, error.message);
+    // Log détaillé de l'erreur côté serveur
+    console.error("Firebase SignUp Error:", error); 
+    
     let errorMessage = 'Une erreur est survenue lors de l\'inscription.';
     if (error.code === 'auth/email-already-in-use') {
-       // Cette erreur se déclenche si l'e-mail généré existe déjà (donc le téléphone existe) ou si l'e-mail fourni existe.
-       // Nos vérifications manuelles ci-dessus devraient déjà attraper cela, mais c'est une sécurité supplémentaire.
       errorMessage = 'Cette adresse e-mail ou ce numéro de téléphone est déjà utilisé.';
     }
     return { success: false, error: errorMessage };
