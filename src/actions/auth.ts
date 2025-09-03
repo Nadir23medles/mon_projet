@@ -6,15 +6,15 @@ import { auth, db } from '@/lib/firebase';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc, collection, query, where, getDocs } from 'firebase/firestore';
 
-// Schéma de validation pour l'inscription - Défini côté client maintenant
+// Schéma de validation pour l'inscription - Le champ email est maintenant optionnel
 const registerSchema = z.object({
   username: z.string().min(3, 'Le nom d\'utilisateur doit contenir au moins 3 caractères.'),
   phone: z.string().min(10, 'Le numéro de téléphone est obligatoire et doit être valide.'),
-  email: z.string().email('L\'adresse e-mail n\'est pas valide.'),
+  email: z.string().email('L\'adresse e-mail n\'est pas valide.').optional().or(z.literal('')),
   password: z.string().min(6, 'Le mot de passe doit contenir au moins 6 caractères.'),
 });
 
-// Schéma de validation pour la connexion - Défini côté client maintenant
+// Schéma de validation pour la connexion
 const loginSchema = z.object({
   phone: z.string().min(10, 'Le numéro de téléphone est obligatoire et doit être valide.'),
   password: z.string(),
@@ -30,9 +30,19 @@ export async function signUpWithEmail(data: RegisterInput) {
     return { success: false, error: 'Données invalides.', issues: result.error.issues };
   }
 
-  const { email, password, username, phone } = result.data;
+  const { username, phone, password } = result.data;
+  // Si l'email n'est pas fourni, on en génère un à partir du numéro de téléphone.
+  const email = result.data.email || `${phone.replace(/\s+/g, '')}@dermochic.com`;
 
   try {
+    const usersRef = collection(db, 'users');
+    const q = query(usersRef, where('phone', '==', phone));
+    const querySnapshot = await getDocs(q);
+
+    if (!querySnapshot.empty) {
+      return { success: false, error: 'Ce numéro de téléphone est déjà utilisé.' };
+    }
+    
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
 
@@ -40,7 +50,7 @@ export async function signUpWithEmail(data: RegisterInput) {
     await setDoc(doc(db, 'users', user.uid), {
       uid: user.uid,
       username,
-      email,
+      email: email, // On sauvegarde l'email (réel ou généré)
       phone,
       createdAt: new Date(),
     });
@@ -49,7 +59,7 @@ export async function signUpWithEmail(data: RegisterInput) {
   } catch (error: any) {
     let errorMessage = 'Une erreur est survenue lors de l\'inscription.';
     if (error.code === 'auth/email-already-in-use') {
-      errorMessage = 'Cette adresse e-mail est déjà utilisée.';
+      errorMessage = 'Cette adresse e-mail ou ce numéro de téléphone est déjà utilisé.';
     }
     return { success: false, error: errorMessage };
   }

@@ -20,11 +20,11 @@ import { useToast } from '@/hooks/use-toast';
 import { signInWithPhone, signUpWithEmail } from '@/actions/auth';
 import type { ReactNode } from 'react';
 
-// Schéma de validation pour l'inscription
+// Schéma de validation pour l'inscription - Le champ email est maintenant optionnel
 const registerSchema = z.object({
   username: z.string().min(3, 'Le nom d\'utilisateur doit contenir au moins 3 caractères.'),
   phone: z.string().min(10, 'Le numéro de téléphone est obligatoire et doit être valide.'),
-  email: z.string().email('L\'adresse e-mail n\'est pas valide.'),
+  email: z.string().email('L\'adresse e-mail n\'est pas valide.').optional().or(z.literal('')),
   password: z.string().min(6, 'Le mot de passe doit contenir au moins 6 caractères.'),
 });
 
@@ -161,7 +161,7 @@ export function AuthDialog({ children }: { children: ReactNode }) {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Adresse e-mail</FormLabel>
+                      <FormLabel>Adresse e-mail (Optionnel)</FormLabel>
                       <FormControl>
                         <Input type="email" placeholder="m@example.com" {...field} />
                       </FormControl>
