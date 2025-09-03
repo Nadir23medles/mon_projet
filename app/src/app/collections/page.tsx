@@ -1,3 +1,4 @@
+
 import ProductCard from '@/components/main/ProductCard';
 import { products } from '@/lib/placeholder-data';
 import type { Product } from '@/lib/types';
