@@ -49,9 +49,9 @@ export default function CurrencySelector() {
               {currencies.map((c) => (
                 <CommandItem
                   key={c.code}
-                  value={c.name}
-                  onSelect={() => {
-                    setSelectedCurrency(c.code);
+                  value={c.code}
+                  onSelect={(currentValue) => {
+                    setSelectedCurrency(currentValue.toUpperCase());
                     setOpen(false);
                   }}
                 >
