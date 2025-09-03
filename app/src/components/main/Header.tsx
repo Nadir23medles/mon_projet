@@ -51,6 +51,7 @@ const navLinks = [
       { label: 'Soins des Mains et des Pieds', href: '/care/hands-feet' },
     ]
   },
+  { href: '/collections', label: 'Collections' },
   { href: '/promotions', label: 'Promotions' },
   { href: '/exclusif', label: 'Exclusif' },
 ];
