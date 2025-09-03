@@ -64,6 +64,8 @@ export async function signUpWithEmail(data: RegisterInput) {
       phone,
       createdAt: new Date(),
     });
+    
+    console.log(`User ${user.uid} successfully saved to Firestore.`);
 
     return { success: true, userId: user.uid };
   } catch (error: any) {
