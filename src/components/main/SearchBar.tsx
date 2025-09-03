@@ -60,7 +60,7 @@ export default function SearchBar() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             type="search"
-            placeholder="Search for products..."
+            placeholder="Rechercher des produits..."
             className="w-full rounded-full bg-background pl-10"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -70,7 +70,7 @@ export default function SearchBar() {
       </form>
       {prediction && prediction.confidence > 0.7 && (
         <div className="absolute top-full mt-2 w-full rounded-md border bg-card p-2 text-sm text-muted-foreground shadow-lg">
-          Are you looking for: <button onClick={() => setQuery(prediction.predictedIntent)} className="font-semibold text-foreground underline">{prediction.predictedIntent}</button>?
+          Cherchez-vous : <button onClick={() => setQuery(prediction.predictedIntent)} className="font-semibold text-foreground underline">{prediction.predictedIntent}</button>?
         </div>
       )}
     </div>

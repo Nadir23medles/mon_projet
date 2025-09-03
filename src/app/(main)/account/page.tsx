@@ -20,20 +20,20 @@ export default function AccountPage() {
   return (
     <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
       <div className="space-y-6">
-        <h1 className="text-3xl font-bold tracking-tight">My Account</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Mon Compte</h1>
         
         <Card>
           <CardHeader>
-            <CardTitle>Order History</CardTitle>
-            <CardDescription>A list of your recent orders.</CardDescription>
+            <CardTitle>Historique des Commandes</CardTitle>
+            <CardDescription>La liste de vos commandes récentes.</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Order</TableHead>
+                  <TableHead>Commande</TableHead>
                   <TableHead>Date</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead>Statut</TableHead>
                   <TableHead className="text-right">Total</TableHead>
                 </TableRow>
               </TableHeader>
@@ -48,7 +48,7 @@ export default function AccountPage() {
                         {order.status}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-right">${order.total.toFixed(2)}</TableCell>
+                    <TableCell className="text-right">{order.total.toFixed(2)} €</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

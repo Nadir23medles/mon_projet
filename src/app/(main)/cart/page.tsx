@@ -15,10 +15,10 @@ export default function CartPage() {
     return (
       <div className="container mx-auto px-4 py-12 text-center sm:px-6 lg:px-8">
         <ShoppingBag className="mx-auto h-16 w-16 text-muted-foreground" />
-        <h1 className="mt-4 text-2xl font-bold tracking-tight">Your cart is empty</h1>
-        <p className="mt-2 text-muted-foreground">Looks like you haven't added anything to your cart yet.</p>
+        <h1 className="mt-4 text-2xl font-bold tracking-tight">Votre panier est vide</h1>
+        <p className="mt-2 text-muted-foreground">Il semble que vous n'ayez encore rien ajouté à votre panier.</p>
         <Button asChild className="mt-6">
-          <Link href="/">Continue Shopping</Link>
+          <Link href="/">Continuer mes achats</Link>
         </Button>
       </div>
     );
@@ -26,7 +26,7 @@ export default function CartPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold tracking-tight">Your Cart</h1>
+      <h1 className="text-3xl font-bold tracking-tight">Votre Panier</h1>
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <ul role="list" className="divide-y divide-border">
@@ -48,7 +48,7 @@ export default function CartPage() {
                       <h3>
                         <Link href={`/products/${product.id}`}>{product.name}</Link>
                       </h3>
-                      <p className="ml-4">${(product.price * quantity).toFixed(2)}</p>
+                      <p className="ml-4">{(product.price * quantity).toFixed(2)} €</p>
                     </div>
                     <p className="mt-1 text-sm text-muted-foreground">{product.brand}</p>
                   </div>
@@ -64,7 +64,7 @@ export default function CartPage() {
                     </div>
                     <div className="flex">
                       <Button variant="ghost" type="button" className="font-medium text-destructive hover:text-destructive" onClick={() => removeFromCart(product.id)}>
-                        <Trash2 className="mr-1 h-4 w-4" /> Remove
+                        <Trash2 className="mr-1 h-4 w-4" /> Supprimer
                       </Button>
                     </div>
                   </div>
@@ -76,24 +76,24 @@ export default function CartPage() {
         <div className="lg:col-span-1">
           <Card>
             <CardHeader>
-              <CardTitle>Order Summary</CardTitle>
+              <CardTitle>Résumé de la Commande</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex justify-between">
-                <span>Subtotal</span>
-                <span>${totalPrice.toFixed(2)}</span>
+                <span>Sous-total</span>
+                <span>{totalPrice.toFixed(2)} €</span>
               </div>
               <div className="flex justify-between">
-                <span>Shipping</span>
-                <span>$0.00</span>
+                <span>Livraison</span>
+                <span>0.00 €</span>
               </div>
               <div className="flex justify-between text-lg font-bold">
                 <span>Total</span>
-                <span>${totalPrice.toFixed(2)}</span>
+                <span>{totalPrice.toFixed(2)} €</span>
               </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" size="lg">Proceed to Checkout</Button>
+              <Button className="w-full" size="lg">Passer à la caisse</Button>
             </CardFooter>
           </Card>
         </div>

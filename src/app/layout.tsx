@@ -5,7 +5,7 @@ import { CartProvider } from "@/context/CartProvider";
 
 export const metadata: Metadata = {
   title: 'DermoChic',
-  description: 'Your destination for premium dermo-cosmetic products.',
+  description: 'Votre destination pour les produits dermo-cosmétiques haut de gamme.',
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

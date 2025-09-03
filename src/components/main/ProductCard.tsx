@@ -18,8 +18,8 @@ export default function ProductCard({ product }: ProductCardProps) {
   const handleAddToCart = () => {
     addToCart(product);
     toast({
-      title: "Added to cart",
-      description: `${product.name} has been added to your cart.`,
+      title: "Ajouté au panier",
+      description: `${product.name} a été ajouté à votre panier.`,
     });
   };
 
@@ -47,15 +47,15 @@ export default function ProductCard({ product }: ProductCardProps) {
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">{product.brand}</p>
         </div>
-        <p className="text-sm font-medium text-foreground">${product.price.toFixed(2)}</p>
+        <p className="text-sm font-medium text-foreground">{product.price.toFixed(2)} €</p>
       </div>
        <div className="absolute bottom-24 left-1/2 w-11/12 -translate-x-1/2">
         <Button 
           onClick={handleAddToCart}
           className="w-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          aria-label={`Add ${product.name} to cart`}
+          aria-label={`Ajouter ${product.name} au panier`}
         >
-          Add to Cart
+          Ajouter au Panier
         </Button>
        </div>
     </div>
