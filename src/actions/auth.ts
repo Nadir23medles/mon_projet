@@ -81,7 +81,7 @@ export async function signInWithPhone(data: LoginInput) {
     const querySnapshot = await getDocs(q);
 
     if (querySnapshot.empty) {
-      return { success: false, error: 'Numéro de téléphone ou mot de passe incorrect.' };
+      return { success: false, error: 'Utilisateur non inscrit. Veuillez créer un compte.' };
     }
 
     // 2. Get email from the found user document
