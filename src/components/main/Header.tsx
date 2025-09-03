@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ShoppingBag, User, Menu, Dna } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import CountrySelector from './CountrySelector';
+import CurrencySelector from './CurrencySelector';
 import SearchBar from './SearchBar';
 import { useCart } from '@/hooks/use-cart';
 import NavigationMenu from './NavigationMenu';
@@ -72,7 +72,7 @@ export default function Header() {
 
           <div className="flex items-center justify-end space-x-2 md:space-x-4">
              <div className="hidden lg:block">
-               <CountrySelector />
+               <CurrencySelector />
              </div>
             <div className="hidden items-center space-x-2 lg:flex">
               <Link href="/account">
@@ -129,7 +129,7 @@ export default function Header() {
                       ))}
                     </nav>
                     <div className="mt-auto space-y-4">
-                      <CountrySelector />
+                      <CurrencySelector />
                       <div className="flex items-center justify-between border-t pt-4">
                          <Link href="/account" className="flex items-center gap-2 text-lg font-medium text-foreground transition-colors hover:text-foreground/70">
                             <User className="h-5 w-5" />

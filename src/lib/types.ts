@@ -16,6 +16,13 @@ export interface Country {
   flag: string;
 }
 
+export interface Currency {
+  code: string;
+  name: string;
+  symbol: string;
+  flag: string;
+}
+
 export interface CartItem {
   product: Product;
   quantity: number;
