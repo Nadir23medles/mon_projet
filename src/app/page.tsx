@@ -1,3 +1,4 @@
+
 import HeroBanner from '@/components/main/HeroBanner';
 import ProductCard from '@/components/main/ProductCard';
 import { products } from '@/lib/placeholder-data';
