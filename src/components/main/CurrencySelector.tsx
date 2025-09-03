@@ -6,6 +6,7 @@ import {
   Command,
   CommandEmpty,
   CommandGroup,
+  CommandInput,
   CommandItem,
   CommandList,
 } from "@/components/ui/command"
@@ -41,6 +42,7 @@ export default function CurrencySelector() {
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
         <Command>
+          <CommandInput placeholder="Rechercher une devise..." />
           <CommandList>
             <CommandEmpty>Aucune devise trouvée.</CommandEmpty>
             <CommandGroup>
