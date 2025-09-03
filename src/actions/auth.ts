@@ -14,6 +14,7 @@ const registerSchema = z.object({
   password: z.string().min(6, 'Le mot de passe doit contenir au moins 6 caractères.'),
 });
 
+
 // Schéma de validation pour la connexion
 const loginSchema = z.object({
   phone: z.string().min(10, 'Le numéro de téléphone est obligatoire et doit être valide.'),
@@ -30,8 +31,7 @@ export async function signUpWithEmail(data: RegisterInput) {
     return { success: false, error: 'Données invalides.', issues: result.error.issues };
   }
 
-  const { username, phone, password } = result.data;
-  const providedEmail = result.data.email;
+  const { username, phone, password, email: providedEmail } = result.data;
   const emailToUse = providedEmail || `${phone.replace(/\s+/g, '')}@dermochic.com`;
 
   try {
