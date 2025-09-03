@@ -41,9 +41,9 @@ export default function NavigationMenu({ links }: NavigationMenuProps) {
                 </NavigationMenuContent>
               </>
             ) : (
-              <Link href={link.href!} legacyBehavior passHref>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                  {link.label}
+              <Link href={link.href!} passHref>
+                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                  <a>{link.label}</a>
                 </NavigationMenuLink>
               </Link>
             )}
