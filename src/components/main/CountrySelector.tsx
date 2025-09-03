@@ -51,9 +51,11 @@ export default function CountrySelector() {
                   key={c.code}
                   value={c.name}
                   onSelect={(currentValue) => {
-                    const selected = countries.find(c => c.name.toLowerCase() === currentValue.toLowerCase());
-                    setSelectedCountry(selected ? selected.code : '')
-                    setOpen(false)
+                    const selected = countries.find(country => country.name.toLowerCase() === currentValue.toLowerCase());
+                    if (selected) {
+                      setSelectedCountry(selected.code);
+                    }
+                    setOpen(false);
                   }}
                 >
                   <Check
