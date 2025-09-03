@@ -7,13 +7,50 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import CountrySelector from './CountrySelector';
 import SearchBar from './SearchBar';
 import { useCart } from '@/hooks/use-cart';
+import NavigationMenu from './NavigationMenu';
 
 const navLinks = [
-  { href: '/#featured', label: 'Featured' },
-  { href: '/products', label: 'All Products' },
-  { href: '/brands', label: 'Brands' },
-  { href: '/about', label: 'About' },
+  { 
+    label: 'Cheveux',
+    dropdown: [
+      { label: 'Marques', href: '/hair/brands' },
+      { label: 'Meilleures Ventes', href: '/hair/best-sellers' },
+      { label: 'Alimentation et Compléments', href: '/hair/supplements' },
+      { label: 'Shampoings', href: '/hair/shampoos' },
+      { label: 'Produits de Coiffage', href: '/hair/styling' },
+      { label: 'Produits de Coloration et Traitement Chimique', href: '/hair/treatments' },
+    ]
+  },
+  { 
+    label: 'Visage',
+    dropdown: [
+      { label: 'Nettoyants', href: '/face/cleansers' },
+      { label: 'Toniques & Essences', href: '/face/toners-essences' },
+      { label: 'Sérums & Traitements Ciblés', href: '/face/serums-treatments' },
+      { label: 'Crèmes Hydratantes', href: '/face/moisturizers' },
+      { label: 'Protection Solaire', href: '/face/sunscreen' },
+    ]
+  },
+  { 
+    label: 'Corps',
+    dropdown: [
+      { label: 'Produits d\'Hygiène', href: '/body/hygiene' },
+      { label: 'Produits de Beauté & Bien-être', href: '/body/beauty-wellness' },
+    ]
+  },
+  { 
+    label: 'Soins',
+    dropdown: [
+      { label: 'Soins du Visage', href: '/care/face' },
+      { label: 'Soins du Corps', href: '/care/body' },
+      { label: 'Soins des Cheveux', href: '/care/hair' },
+      { label: 'Soins des Mains et des Pieds', href: '/care/hands-feet' },
+    ]
+  },
+  { href: '/promotions', label: 'Promotions' },
+  { href: '/exclusif', label: 'Exclusif' },
 ];
+
 
 export default function Header() {
   const { cartCount } = useCart();
@@ -21,27 +58,27 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card shadow-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-16 items-center justify-between gap-4">
           <div className="flex items-center">
             <Link href="/" className="flex items-center gap-2 text-xl font-bold text-foreground transition-opacity hover:opacity-80">
               <Dna className="h-6 w-6" />
-              <span>DermoChic</span>
+              <span className="hidden sm:inline">DermoChic</span>
             </Link>
           </div>
 
-          <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-center lg:px-8">
+          <div className="flex-1 justify-center px-4 hidden lg:flex">
             <SearchBar />
           </div>
 
-          <div className="flex items-center justify-end space-x-4">
+          <div className="flex items-center justify-end space-x-2 md:space-x-4">
              <div className="hidden lg:block">
                <CountrySelector />
              </div>
-            <nav className="hidden items-center space-x-4 lg:flex">
+            <div className="hidden items-center space-x-2 lg:flex">
               <Link href="/account">
                 <Button variant="ghost" size="icon">
                   <User className="h-5 w-5" />
-                  <span className="sr-only">My Account</span>
+                  <span className="sr-only">Compte</span>
                 </Button>
               </Link>
               <Link href="/cart">
@@ -52,10 +89,10 @@ export default function Header() {
                       {cartCount}
                     </span>
                   )}
-                  <span className="sr-only">Shopping Cart</span>
+                  <span className="sr-only">Panier</span>
                 </Button>
               </Link>
-            </nav>
+            </div>
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
@@ -70,10 +107,25 @@ export default function Header() {
                       <SearchBar />
                     </div>
                     <nav className="flex flex-col space-y-4">
-                      {navLinks.map(({ href, label }) => (
-                        <Link key={href} href={href} className="text-lg font-medium text-foreground transition-colors hover:text-foreground/70">
-                            {label}
-                        </Link>
+                      {navLinks.map((link) => (
+                        <div key={link.label || link.href}>
+                        {link.dropdown ? (
+                           <div className="space-y-2">
+                             <p className="text-lg font-medium text-foreground">{link.label}</p>
+                             <div className="flex flex-col space-y-2 pl-4">
+                              {link.dropdown.map(subLink => (
+                                 <Link key={subLink.href} href={subLink.href} className="text-base text-foreground/80 transition-colors hover:text-foreground/70">
+                                  {subLink.label}
+                                </Link>
+                              ))}
+                             </div>
+                           </div>
+                         ) : (
+                          <Link href={link.href!} className="text-lg font-medium text-foreground transition-colors hover:text-foreground/70">
+                              {link.label}
+                          </Link>
+                         )}
+                        </div>
                       ))}
                     </nav>
                     <div className="mt-auto space-y-4">
@@ -81,11 +133,11 @@ export default function Header() {
                       <div className="flex items-center justify-between border-t pt-4">
                          <Link href="/account" className="flex items-center gap-2 text-lg font-medium text-foreground transition-colors hover:text-foreground/70">
                             <User className="h-5 w-5" />
-                            <span>Account</span>
+                            <span>Compte</span>
                          </Link>
                          <Link href="/cart" className="flex items-center gap-2 text-lg font-medium text-foreground transition-colors hover:text-foreground/70">
                            <ShoppingBag className="h-5 w-5" />
-                            <span>Cart ({cartCount})</span>
+                            <span>Panier ({cartCount})</span>
                          </Link>
                       </div>
                     </div>
@@ -97,7 +149,10 @@ export default function Header() {
         </div>
          <div className="flex w-full items-center justify-center border-t py-2 lg:hidden">
             <SearchBar />
-          </div>
+         </div>
+         <div className="hidden h-12 items-center justify-center lg:flex">
+            <NavigationMenu links={navLinks} />
+         </div>
       </div>
     </header>
   );
