@@ -15,7 +15,7 @@ const navLinks = [
   { 
     label: 'Cheveux',
     dropdown: [
-      { label: 'Voir tout', href: '/hair' },
+      { label: 'Voir tout', href: '/collections#cheveux' },
       { label: 'Marques', href: '/hair/brands' },
       { label: 'Meilleures Ventes', href: '/hair/best-sellers' },
       { label: 'Alimentation et Compléments', href: '/hair/supplements' },
@@ -27,6 +27,7 @@ const navLinks = [
   { 
     label: 'Visage',
     dropdown: [
+      { label: 'Voir tout', href: '/collections#visage' },
       { label: 'Nettoyants', href: '/face/cleansers' },
       { label: 'Toniques & Essences', href: '/face/toners-essences' },
       { label: 'Sérums & Traitements Ciblés', href: '/face/serums-treatments' },

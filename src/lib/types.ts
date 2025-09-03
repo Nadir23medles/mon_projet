@@ -8,6 +8,7 @@ export interface Product {
   skinType: string[];
   ingredients: string[];
   dataAiHint: string;
+  category: 'Visage' | 'Cheveux' | 'Corps' | 'Soins';
 }
 
 export interface Country {

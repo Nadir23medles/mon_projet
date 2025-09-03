@@ -10,7 +10,8 @@ export const products: Product[] = [
     brand: 'La Roche-Posay',
     skinType: ['Dehydrated', 'Sensitive'],
     ingredients: ['Hyaluronic Acid', 'Vitamin B5'],
-    dataAiHint: 'skincare serum'
+    dataAiHint: 'skincare serum',
+    category: 'Visage',
   },
   {
     id: '2',
@@ -21,7 +22,8 @@ export const products: Product[] = [
     brand: 'Vichy',
     skinType: ['Dull', 'Normal'],
     ingredients: ['Vitamin C', 'Peptides'],
-    dataAiHint: 'face cream'
+    dataAiHint: 'face cream',
+    category: 'Visage',
   },
   {
     id: '3',
@@ -32,7 +34,8 @@ export const products: Product[] = [
     brand: 'CeraVe',
     skinType: ['Oily', 'Acne-Prone'],
     ingredients: ['Salicylic Acid', 'Niacinamide'],
-    dataAiHint: 'face wash'
+    dataAiHint: 'face wash',
+    category: 'Visage',
   },
   {
     id: '4',
@@ -43,7 +46,8 @@ export const products: Product[] = [
     brand: 'Avène',
     skinType: ['Mature', 'All'],
     ingredients: ['Retinol', 'Ceramides'],
-    dataAiHint: 'night cream'
+    dataAiHint: 'night cream',
+    category: 'Visage',
   },
   {
     id: '5',
@@ -54,7 +58,8 @@ export const products: Product[] = [
     brand: 'La Roche-Posay',
     skinType: ['Sensitive', 'All'],
     ingredients: ['Zinc Oxide', 'Titanium Dioxide'],
-    dataAiHint: 'sunscreen bottle'
+    dataAiHint: 'sunscreen bottle',
+    category: 'Visage',
   },
   {
     id: '6',
@@ -65,7 +70,8 @@ export const products: Product[] = [
     brand: 'Avène',
     skinType: ['Sensitive', 'Dry'],
     ingredients: ['Oat Kernel Extract', 'Glycerin'],
-    dataAiHint: 'face mask'
+    dataAiHint: 'face mask',
+    category: 'Cheveux',
   },
   {
     id: '7',
@@ -76,7 +82,8 @@ export const products: Product[] = [
     brand: 'Vichy',
     skinType: ['Oily', 'Combination'],
     ingredients: ['Kaolin Clay', 'Bentonite Clay'],
-    dataAiHint: 'cosmetic clay'
+    dataAiHint: 'cosmetic clay',
+    category: 'Cheveux',
   },
   {
     id: '8',
@@ -87,7 +94,8 @@ export const products: Product[] = [
     brand: 'CeraVe',
     skinType: ['Dry', 'Damaged'],
     ingredients: ['Ceramides', 'Shea Butter'],
-    dataAiHint: 'moisturizer jar'
+    dataAiHint: 'moisturizer jar',
+    category: 'Cheveux',
   }
 ];
 
